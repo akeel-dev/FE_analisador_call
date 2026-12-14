@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%224%22 fill=%22%232f6fdb%22/%3E%3C/svg%3E" />
+    <title>Enviar call · Call Review</title>
+  </head>
+  <body>
+    <header class="topo">
+      <a class="marca" href="/">Call Review</a>
+      <nav><a href="/enviar.html">Enviar call</a><a href="/mentor.html">Mentor</a><a href="/aluno.html">Aluno</a></nav>
+    </header>
+    <main class="pagina" style="max-width: 640px">
+      <form class="cartao" id="form">
+        <h1>Enviar gravação da call</h1>
+        <p class="discreto">Simula o envio pela plataforma do aluno.</p>
+
+        <label for="aluno">Seu nome</label>
+        <input type="text" id="aluno" name="aluno" required autocomplete="name" />
+
+        <label for="negocio">O que você vende (opcional)</label>
+        <input type="text" id="negocio" name="negocio" placeholder="Ex.: software de agenda para clínicas de estética" />
+
+        <label for="titulo">Com quem foi a call (opcional)</label>
+        <input type="text" id="titulo" name="titulo" placeholder="Ex.: Carlos, Clínica Bella" />
+
+        <label for="video">Vídeo ou áudio da call</label>
+        <input type="file" id="video" name="video" accept="video/*,audio/*" required />
+
+        <details style="margin-top: 1rem">
+          <summary class="discreto">Modo de demonstração: transcrição pronta (JSON)</summary>
+          <p class="discreto" style="margin-top: 0.5rem">
+            Com <code>TRANSCRICAO=fixture</code> a API não transcreve o áudio: usa este arquivo. Para a call de exemplo, envie
+            <code>amostras/call-exemplo.mp4</code> com <code>amostras/call-exemplo.transcricao.json</code>.
+          </p>
+          <input type="file" id="transcricao" name="transcricao" accept="application/json,.json" />
+        </details>
+
+        <div class="linha" style="margin-top: 1.25rem">
+          <button class="primario" type="submit" id="enviar">Enviar</button>
+          <span class="discreto" id="progresso"></span>
+        </div>
+      </form>
+      <div id="resultado"></div>
+    </main>
+    <script type="module" src="/src/enviar.ts"></script>
+  </body>
+</html>
